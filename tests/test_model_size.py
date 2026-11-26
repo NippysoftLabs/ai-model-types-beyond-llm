@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 import model_size  # noqa: E402
 
 CONFIGS = ROOT / "configs"
-EXPECTED = json.loads((CONFIGS / "expected.json").read_text(encoding="utf-8"))["models"]
+EXPECTED = json.loads((Path(__file__).resolve().parent / "expected.json").read_text(encoding="utf-8"))["models"]
 
 
 class OfficialCounts(unittest.TestCase):

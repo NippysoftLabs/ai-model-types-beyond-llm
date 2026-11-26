@@ -31,7 +31,7 @@ python hostile/run_hostile.py
 - **A small model, quantized, fits in a phone's memory.** Phi-3-mini at 4 bits takes 1.91 GB (1.78 GiB);
   its technical report ran it that way on an iPhone 14.
 - Each total equals the `safetensors.total` count that the Hugging Face Hub reports for that
-  checkpoint (`configs/expected.json`, checked by the tests).
+  checkpoint (`tests/expected.json`, checked by the tests).
 
 ## Supported layouts
 
@@ -66,7 +66,7 @@ v5.24.1 (`src/transformers/models/<type>/modeling_<type>.py`).
 
 ## Configs
 
-Copied byte for byte from the Hugging Face Hub at the revisions in `configs/expected.json`:
+Copied byte for byte from the Hugging Face Hub at the revisions in `tests/expected.json`:
 Mixtral 8x7B (Apache-2.0, Mistral AI), Phi-3.5-MoE-instruct and Phi-3-mini-4k-instruct (MIT, Microsoft),
 SmolLM2-1.7B-Instruct (Apache-2.0, Hugging Face), bert-base-uncased (Apache-2.0, Google).
 
