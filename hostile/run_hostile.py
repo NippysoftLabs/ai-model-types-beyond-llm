@@ -18,6 +18,7 @@ import model_size  # noqa: E402
 
 MIXTRAL = json.loads((ROOT / "configs" / "mixtral-8x7b.json").read_text(encoding="utf-8"))
 BERT = json.loads((ROOT / "configs" / "bert-base-uncased.json").read_text(encoding="utf-8"))
+PHI3 = json.loads((ROOT / "configs" / "phi-3-mini-4k.json").read_text(encoding="utf-8"))
 
 
 def changed(base, **values):
@@ -50,6 +51,11 @@ DICT_CASES = [
     ("H14 absurd but valid sizes", changed(MIXTRAL, vocab_size=10**12, num_hidden_layers=10**6)),
     ("H15 BERT without type_vocab_size", without(BERT, "type_vocab_size")),
     ("H16 explicit head_dim 0", changed(MIXTRAL, head_dim=0)),
+    ("H25 BERT with untied word embeddings (adds a vocab x hidden decoder)", changed(BERT, tie_word_embeddings=False)),
+    ("H26 BERT with cross-attention (adds one block per layer)", changed(BERT, is_decoder=True, add_cross_attention=True)),
+    ("H27 phi3 with attention_bias true (transformers ignores it)", changed(PHI3, attention_bias=True)),
+    ("H28 mixtral with attention_bias true (transformers ignores it)", changed(MIXTRAL, attention_bias=True)),
+    ("H29 model_type with ESC and newlines", changed(MIXTRAL, model_type="\x1b[2J\x1b[31mllama\nsmollm2  [llama: fake line]")),
 ]
 
 TEXT_CASES = [
@@ -58,6 +64,7 @@ TEXT_CASES = [
     ("H19 top-level list", '[{"model_type": "mixtral"}]'),
     ("H20 truncated JSON", '{"model_type": "mixtral", "hidden_size": 40'),
     ("H21 file over 1 MB", '{"model_type": "mixtral", "pad": "' + "x" * 1_000_001 + '"}'),
+    ("H30 duplicate key with ESC and a newline", r'{"\u001b[2Ja\nb": 1, "\u001b[2Ja\nb": 2}'),
 ]
 
 

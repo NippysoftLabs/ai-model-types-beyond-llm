@@ -65,6 +65,26 @@ class Rejections(unittest.TestCase):
         with self.assertRaisesRegex(model_size.ConfigError, "unsupported model_type"):
             model_size.count(self.changed(model_type="deepseek_v3"))
 
+    def test_keys_that_would_change_the_count_are_rejected(self):
+        bert = model_size.load_config(CONFIGS / "bert-base-uncased.json")
+        phi3 = model_size.load_config(CONFIGS / "phi-3-mini-4k.json")
+        cases = [
+            ({**bert, "tie_word_embeddings": False}, "tie_word_embeddings false"),
+            ({**bert, "add_cross_attention": True}, "add_cross_attention true"),
+            ({**phi3, "attention_bias": True}, "attention_bias true"),
+            (self.changed(attention_bias=True), "attention_bias true"),
+        ]
+        for config, message in cases:
+            with self.subTest(message=message, model_type=config["model_type"]):
+                with self.assertRaisesRegex(model_size.ConfigError, message):
+                    model_size.count(config)
+
+    def test_control_characters_are_escaped_in_errors(self):
+        with self.assertRaises(model_size.ConfigError) as caught:
+            model_size.count(self.changed(model_type="\x1b[2Jx\ny"))
+        self.assertNotIn("\x1b", str(caught.exception))
+        self.assertNotIn("\n", str(caught.exception))
+
     def test_duplicate_keys(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "config.json"

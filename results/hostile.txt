@@ -31,6 +31,16 @@ H15 BERT without type_vocab_size
   ConfigError: missing key 'type_vocab_size'
 H16 explicit head_dim 0
   ConfigError: 'head_dim' must be >= 1, got 0
+H25 BERT with untied word embeddings (adds a vocab x hidden decoder)
+  ConfigError: bert with tie_word_embeddings false is not supported
+H26 BERT with cross-attention (adds one block per layer)
+  ConfigError: bert with add_cross_attention true is not supported
+H27 phi3 with attention_bias true (transformers ignores it)
+  ConfigError: attention_bias true is not used by model_type 'phi3'
+H28 mixtral with attention_bias true (transformers ignores it)
+  ConfigError: attention_bias true is not used by model_type 'mixtral'
+H29 model_type with ESC and newlines
+  ConfigError: unsupported model_type '\x1b[2J\x1b[31mllama\nsmollm2  [llama: fake line]'
 H17 duplicate key (json.loads keeps the last one)
   ConfigError: duplicate key 'model_type'
 H18 NaN in JSON (accepted by Python's json module)
@@ -41,6 +51,8 @@ H20 truncated JSON
   ConfigError: invalid JSON: Expecting ',' delimiter at line 1
 H21 file over 1 MB
   ConfigError: config is 1000037 bytes; the limit is 1000000
+H30 duplicate key with ESC and a newline
+  ConfigError: duplicate key '\x1b[2Ja\nb'
 H22 integer with 5000 digits
   main([bad, smollm2-1.7b.json]) -> exit 1
   stderr: batch0.json: error: invalid JSON: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit

@@ -56,7 +56,7 @@ def _reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]
     seen: dict[str, object] = {}
     for key, value in pairs:
         if key in seen:
-            raise ConfigError(f"duplicate key '{key}'")
+            raise ConfigError(f"duplicate key {key!r}")
         seen[key] = value
     return seen
 
@@ -117,7 +117,10 @@ def _decoder(config: dict[str, object], model_type: str) -> ModelSize:
     intermediate = _int(config, "intermediate_size")
     # The default of tie_word_embeddings differs between config classes, so it must be explicit.
     tied = _bool(config, "tie_word_embeddings")
+    # transformers builds attention biases only for llama and phimoe; mixtral and phi3 hard-code bias=False.
     attention_bias = _bool(config, "attention_bias", default=False)
+    if attention_bias and model_type not in ("llama", "phimoe"):
+        raise ConfigError(f"attention_bias true is not used by model_type {model_type!r}")
     mlp_bias = _bool(config, "mlp_bias", default=False) if model_type == "llama" else False
     lm_head_bias = _bool(config, "lm_head_bias", default=False) if model_type == "phimoe" else False
 
@@ -164,6 +167,11 @@ def _encoder(config: dict[str, object], model_type: str) -> ModelSize:
     intermediate = _int(config, "intermediate_size")
     positions = _int(config, "max_position_embeddings")
     token_types = _int(config, "type_vocab_size")
+    # BertConfig defaults to tied word embeddings and no cross-attention; other values add weights not counted here.
+    if not _bool(config, "tie_word_embeddings", default=True):
+        raise ConfigError("bert with tie_word_embeddings false is not supported")
+    if _bool(config, "add_cross_attention", default=False):
+        raise ConfigError("bert with add_cross_attention true is not supported")
     if hidden % heads:
         raise ConfigError(f"hidden_size {hidden} is not divisible by num_attention_heads {heads}")
 
@@ -189,7 +197,7 @@ def count(config: dict[str, object]) -> ModelSize:
         return _decoder(config, model_type)
     if model_type in ENCODER_TYPES:
         return _encoder(config, model_type)
-    raise ConfigError(f"unsupported model_type '{model_type}'")
+    raise ConfigError(f"unsupported model_type {model_type!r}")
 
 
 def describe(name: str, size: ModelSize) -> str:

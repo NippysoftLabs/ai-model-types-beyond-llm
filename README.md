@@ -58,7 +58,13 @@ v5.24.1 (`src/transformers/models/<type>/modeling_<type>.py`).
   nesting) or whose sizes are too large for the memory figures gives an `error:` line, and the next
   file is still counted.
 
-`results/hostile.txt` has 24 hostile configs and what the tool answers to each one.
+- Keys that would change the count in a way the formulas do not cover are rejected: a `bert` config with
+  `tie_word_embeddings: false` or `add_cross_attention: true`, and `attention_bias: true` on `mixtral`
+  or `phi3`, where `transformers` does not use it.
+- Text taken from the config (`model_type`, key names) is printed escaped, so control characters
+  cannot clear the terminal or fake a result line.
+
+`results/hostile.txt` has 30 hostile configs and what the tool answers to each one.
 
 ## What this tool does not cover
 
