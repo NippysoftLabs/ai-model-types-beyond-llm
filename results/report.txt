@@ -1,0 +1,23 @@
+$ python --version
+Python 3.14.3
+$ python model_size.py configs/*.json
+bert-base-uncased  [bert: encoder-only masked LM]
+  total parameters               110,106,428
+  active per token               110,106,428  (100.0% of total)
+  weights in memory       16-bit 0.22 GB (0.21 GiB), 8-bit 0.11 GB (0.10 GiB), 4-bit 0.06 GB (0.05 GiB)
+mixtral-8x7b  [mixtral: decoder-only causal LM, MoE 2 of 8 experts]
+  total parameters            46,702,792,704
+  active per token            12,879,925,248  (27.6% of total)
+  weights in memory       16-bit 93.41 GB (86.99 GiB), 8-bit 46.70 GB (43.50 GiB), 4-bit 23.35 GB (21.75 GiB)
+phi-3-mini-4k  [phi3: decoder-only causal LM]
+  total parameters             3,821,079,552
+  active per token             3,821,079,552  (100.0% of total)
+  weights in memory       16-bit 7.64 GB (7.12 GiB), 8-bit 3.82 GB (3.56 GiB), 4-bit 1.91 GB (1.78 GiB)
+phi-3.5-moe  [phimoe: decoder-only causal LM, MoE 2 of 16 experts]
+  total parameters            41,873,153,344
+  active per token             6,640,999,744  (15.9% of total)
+  weights in memory       16-bit 83.75 GB (77.99 GiB), 8-bit 41.87 GB (39.00 GiB), 4-bit 20.94 GB (19.50 GiB)
+smollm2-1.7b  [llama: decoder-only causal LM]
+  total parameters             1,711,376,384
+  active per token             1,711,376,384  (100.0% of total)
+  weights in memory       16-bit 3.42 GB (3.19 GiB), 8-bit 1.71 GB (1.59 GiB), 4-bit 0.86 GB (0.80 GiB)

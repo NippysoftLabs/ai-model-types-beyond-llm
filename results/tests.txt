@@ -1,0 +1,16 @@
+$ python -m unittest discover -s tests -v
+test_dense_models_use_every_parameter (test_model_size.OfficialCounts.test_dense_models_use_every_parameter) ... ok
+test_mixtral_uses_2_of_8_experts_per_token (test_model_size.OfficialCounts.test_mixtral_uses_2_of_8_experts_per_token) ... ok
+test_phi_3_5_moe_active_parameters (test_model_size.OfficialCounts.test_phi_3_5_moe_active_parameters) ... ok
+test_total_matches_the_safetensors_count_on_the_hub (test_model_size.OfficialCounts.test_total_matches_the_safetensors_count_on_the_hub) ... ok
+test_weight_bytes_at_4_bits (test_model_size.OfficialCounts.test_weight_bytes_at_4_bits) ... ok
+test_bool_is_not_an_integer (test_model_size.Rejections.test_bool_is_not_an_integer) ... ok
+test_duplicate_keys (test_model_size.Rejections.test_duplicate_keys) ... ok
+test_more_experts_per_token_than_experts (test_model_size.Rejections.test_more_experts_per_token_than_experts) ... ok
+test_string_is_not_a_bool (test_model_size.Rejections.test_string_is_not_a_bool) ... ok
+test_unsupported_model_type (test_model_size.Rejections.test_unsupported_model_type) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

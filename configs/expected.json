@@ -1,0 +1,40 @@
+{
+  "_source": "Hugging Face Hub API, field safetensors.total: https://huggingface.co/api/models/<repo>?expand[]=safetensors (read 2026-11-25)",
+  "models": {
+    "mixtral-8x7b": {
+      "repo": "mistralai/Mixtral-8x7B-v0.1",
+      "revision": "fc7ac94680e38d7348cfa806e51218e6273104b0",
+      "config_url": "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/raw/fc7ac94680e38d7348cfa806e51218e6273104b0/config.json",
+      "license": "Apache-2.0",
+      "safetensors_total": 46702792704
+    },
+    "phi-3.5-moe": {
+      "repo": "microsoft/Phi-3.5-MoE-instruct",
+      "revision": "43688451b462a3351d8580625ebe1931adb3986d",
+      "config_url": "https://huggingface.co/microsoft/Phi-3.5-MoE-instruct/raw/43688451b462a3351d8580625ebe1931adb3986d/config.json",
+      "license": "MIT",
+      "safetensors_total": 41873153344
+    },
+    "phi-3-mini-4k": {
+      "repo": "microsoft/Phi-3-mini-4k-instruct",
+      "revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+      "config_url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/f39ac1d28e925b323eae81227eaba4464caced4e/config.json",
+      "license": "MIT",
+      "safetensors_total": 3821079552
+    },
+    "smollm2-1.7b": {
+      "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "config_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/raw/31b70e2e869a7173562077fd711b654946d38674/config.json",
+      "license": "Apache-2.0",
+      "safetensors_total": 1711376384
+    },
+    "bert-base-uncased": {
+      "repo": "google-bert/bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "config_url": "https://huggingface.co/google-bert/bert-base-uncased/raw/86b5e0934494bd15c9632b12f734a8a67f723594/config.json",
+      "license": "Apache-2.0",
+      "safetensors_total": 110106428
+    }
+  }
+}
