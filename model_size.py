@@ -221,7 +221,7 @@ def main(argv: list[str]) -> int:
     for arg in argv:
         try:
             print(describe(Path(arg).stem, count(load_config(arg))))
-        except (ConfigError, OSError, UnicodeDecodeError, OverflowError) as error:
+        except (ValueError, OSError, OverflowError) as error:
             print(f"{Path(arg).name}: error: {error}", file=sys.stderr)
             status = 1
     return status

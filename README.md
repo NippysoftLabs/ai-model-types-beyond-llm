@@ -55,7 +55,7 @@ v5.24.1 (`src/transformers/models/<type>/modeling_<type>.py`).
   not guess defaults. `num_experts_per_tok` cannot be larger than `num_local_experts`.
 
 - A config that Python's `json` module cannot read (an integer with more than 4,300 digits, very deep
-  nesting) or whose sizes are too large for the memory figures gives an `error:` line, and the next
+  nesting) or whose sizes are too large to print or to turn into memory figures gives an `error:` line, and the next
   file is still counted.
 
 - Keys that would change the count in a way the formulas do not cover are rejected: a `bert` config with
@@ -64,7 +64,7 @@ v5.24.1 (`src/transformers/models/<type>/modeling_<type>.py`).
 - Text taken from the config (`model_type`, key names) is printed escaped, so control characters
   cannot clear the terminal or fake a result line.
 
-`results/hostile.txt` has 30 hostile configs and what the tool answers to each one.
+`results/hostile.txt` has 31 hostile configs and what the tool answers to each one.
 
 ## What this tool does not cover
 

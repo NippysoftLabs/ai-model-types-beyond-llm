@@ -73,6 +73,10 @@ BATCH_CASES = [
     ("H22 integer with 5000 digits", '{"model_type": "mixtral", "hidden_size": ' + "9" * 5000 + "}"),
     ("H23 200,000 nested brackets (about 400 KB)", "[" * 200_000 + "]" * 200_000),
     ("H24 hidden_size and vocab_size of 10**200", json.dumps(changed(MIXTRAL, hidden_size=10**200, vocab_size=10**200))),
+    (
+        "H31 total over 4300 digits (hidden_size and intermediate_size of 10**2200, head_dim 1)",
+        json.dumps(changed(MIXTRAL, hidden_size=10**2200, intermediate_size=10**2200, head_dim=1)),
+    ),
 ]
 
 

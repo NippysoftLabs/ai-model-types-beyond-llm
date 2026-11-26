@@ -65,6 +65,10 @@ H24 hidden_size and vocab_size of 10**200
   main([bad, smollm2-1.7b.json]) -> exit 1
   stderr: batch2.json: error: int too large to convert to float
   next config still counted: smollm2-1.7b  [llama: decoder-only causal LM]
+H31 total over 4300 digits (hidden_size and intermediate_size of 10**2200, head_dim 1)
+  main([bad, smollm2-1.7b.json]) -> exit 1
+  stderr: batch3.json: error: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+  next config still counted: smollm2-1.7b  [llama: decoder-only causal LM]
 --- baseline: the standard json module without the hooks
 duplicate key -> {'model_type': 'llama'}
 NaN -> {'hidden_size': nan}
