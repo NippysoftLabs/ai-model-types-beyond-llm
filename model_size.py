@@ -75,6 +75,11 @@ def load_config(path: str | Path) -> dict[str, object]:
         data = json.loads(text, object_pairs_hook=_reject_duplicate_keys, parse_constant=_reject_constant)
     except json.JSONDecodeError as error:
         raise ConfigError(f"invalid JSON: {error.msg} at line {error.lineno}") from None
+    except ConfigError:
+        raise
+    except (ValueError, RecursionError) as error:
+        # json raises these for an integer over 4,300 digits and for very deep nesting.
+        raise ConfigError(f"invalid JSON: {error}") from None
     if not isinstance(data, dict):
         raise ConfigError("config must be a JSON object")
     return data
@@ -208,7 +213,7 @@ def main(argv: list[str]) -> int:
     for arg in argv:
         try:
             print(describe(Path(arg).stem, count(load_config(arg))))
-        except (ConfigError, OSError, UnicodeDecodeError) as error:
+        except (ConfigError, OSError, UnicodeDecodeError, OverflowError) as error:
             print(f"{Path(arg).name}: error: {error}", file=sys.stderr)
             status = 1
     return status

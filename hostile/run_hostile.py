@@ -4,6 +4,8 @@ Each case starts from the official Mixtral 8x7B config (or the BERT one) and cha
 Run from the repository root: python hostile/run_hostile.py
 """
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -59,6 +61,14 @@ TEXT_CASES = [
 ]
 
 
+# These go through main() with a valid config after the bad one, to show that the batch goes on.
+BATCH_CASES = [
+    ("H22 integer with 5000 digits", '{"model_type": "mixtral", "hidden_size": ' + "9" * 5000 + "}"),
+    ("H23 200,000 nested brackets (about 400 KB)", "[" * 200_000 + "]" * 200_000),
+    ("H24 hidden_size and vocab_size of 10**200", json.dumps(changed(MIXTRAL, hidden_size=10**200, vocab_size=10**200))),
+]
+
+
 def show(label, run):
     try:
         size = run()
@@ -75,6 +85,16 @@ def main():
             path = Path(folder) / f"case{index}.json"
             path.write_text(text, encoding="utf-8")
             show(label, lambda path=path: model_size.count(model_size.load_config(path)))
+        good = ROOT / "configs" / "smollm2-1.7b.json"
+        for index, (label, text) in enumerate(BATCH_CASES):
+            path = Path(folder) / f"batch{index}.json"
+            path.write_text(text, encoding="utf-8")
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                status = model_size.main([str(path), str(good)])
+            print(f"{label}\n  main([bad, smollm2-1.7b.json]) -> exit {status}")
+            print(f"  stderr: {err.getvalue().strip()}")
+            print(f"  next config still counted: {out.getvalue().splitlines()[0]}")
 
 
 if __name__ == "__main__":

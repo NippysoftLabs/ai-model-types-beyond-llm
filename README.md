@@ -54,7 +54,11 @@ v5.24.1 (`src/transformers/models/<type>/modeling_<type>.py`).
 - `tie_word_embeddings`, `num_local_experts` and `num_experts_per_tok` must be present: the tool does
   not guess defaults. `num_experts_per_tok` cannot be larger than `num_local_experts`.
 
-`results/hostile.txt` has 21 hostile configs and what the tool answers to each one.
+- A config that Python's `json` module cannot read (an integer with more than 4,300 digits, very deep
+  nesting) or whose sizes are too large for the memory figures gives an `error:` line, and the next
+  file is still counted.
+
+`results/hostile.txt` has 24 hostile configs and what the tool answers to each one.
 
 ## What this tool does not cover
 

@@ -11,6 +11,6 @@ test_string_is_not_a_bool (test_model_size.Rejections.test_string_is_not_a_bool)
 test_unsupported_model_type (test_model_size.Rejections.test_unsupported_model_type) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.015s
+Ran 10 tests in 0.008s
 
 OK
